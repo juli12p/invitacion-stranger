@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mensaje desde el Upside Down</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --rojo:#b30000;
+    --rojo-brillo:#ff2a2a;
+    --negro:#000;
+    --azul-oscuro:#0b1f24;
+    --lava:#ff5a1f;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Special Elite',monospace;
+    background:var(--negro);
+    color:var(--rojo-brillo);
+    overflow:hidden;
+}
+
+/* FONDO */
+#bg{
+    position:fixed;
+    inset:0;
+    background:url("fondo.png") center/cover no-repeat;
+    z-index:-2;
+}
+
+#overlay{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(
+        to bottom,
+        rgba(0,0,0,.85),
+        rgba(11,31,36,.7),
+        rgba(0,0,0,.9)
+    );
+    z-index:-1;
+}
+
+/* INTRO */
+#intro{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:20;
+    animation:introFade 4s forwards;
+}
+
+#intro h1{
+    font-size:3rem;
+    letter-spacing:6px;
+    color:#e50914;
+}
+
+@keyframes introFade{
+    0%,70%{opacity:1}
+    100%{opacity:0;visibility:hidden}
+}
+
+/* WARNING */
+#warning{
+    position:fixed;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    z-index:10;
+}
+
+#warning h2{
+    font-size:2.2rem;
+    text-shadow:0 0 20px var(--rojo);
+    animation:flicker 2s infinite;
+}
+
+#warning p{
+    margin:20px 0;
+    color:#ccc;
+}
+
+button{
+    padding:16px 30px;
+    border:2px solid var(--rojo-brillo);
+    background:transparent;
+    color:var(--rojo-brillo);
+    font-size:1.2rem;
+}
+
+/* INVITACIÓN */
+#invite{
+    display:none;
+    min-height:100vh;
+    padding:40px 20px;
+    text-align:center;
+    animation:glitch 3s infinite;
+}
+
+.card{
+    max-width:520px;
+    margin:30px auto;
+    padding:30px;
+    border:2px solid var(--rojo);
+    background:rgba(0,0,0,.75);
+    box-shadow:0 0 35px var(--rojo);
+}
+
+.card p{
+    font-size:1.2rem;
+    margin-bottom:15px;
+}
+
+.lights{
+    font-size:1.8rem;
+    letter-spacing:10px;
+    animation:lights 1.5s infinite alternate;
+    cursor:pointer;
+}
+
+#secret{
+    display:none;
+    margin-top:20px;
+    color:#ffd6d6;
+}
+
+#countdown{
+    margin-top:15px;
+    font-size:1.1rem;
+    color:var(--lava);
+}
+
+/* ANIMACIONES */
+@keyframes flicker{
+    0%,100%{opacity:1}
+    50%{opacity:.4}
+}
+@keyframes glitch{
+    0%{transform:none}
+    25%{transform:skewX(1deg)}
+    50%{transform:translateX(2px)}
+    75%{transform:skewX(-1deg)}
+}
+@keyframes lights{
+    from{color:var(--rojo-brillo)}
+    to{color:var(--lava)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="bg"></div>
+<div id="overlay"></div>
+
+<audio id="clock">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c59e9a4a3.mp3">
+</audio>
+
+<audio id="music" loop>
+    <source src="running.mp3">
+</audio>
+
+<div id="intro">
+    <h1>NETFLIX</h1>
+</div>
+
+<div id="warning">
+    <h2>TRANSMISIÓN INTERFERIDA</h2>
+    <p>🔊 Activa el sonido y toca para continuar</p>
+    <button id="enterBtn">ENTRAR AL UPSIDE DOWN</button>
+</div>
+
+<div id="invite">
+    <h2>MENSAJE DESDE OTRA DIMENSIÓN</h2>
+
+    <div class="card">
+        <p>🎂 <strong>CUMPLEAÑOS DE</strong></p>
+        <p style="font-size:1.6rem"><strong>Julian Echeverry</strong></p>
+
+        <p>📅 <strong>Fecha:</strong> 4 de enero de 2026</p>
+
+        <div id="countdown"></div>
+
+        <p>Toca las luces</p>
+        <div class="lights" id="reveal">🎄 🎄 🎄 🎄 🎄</div>
+
+        <div id="secret">
+            <p>Si la música suena… aún hay esperanza.</p>
+            <p>Corre. Celebra. No mires atrás.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+const btn=document.getElementById("enterBtn");
+const warning=document.getElementById("warning");
+const invite=document.getElementById("invite");
+const clock=document.getElementById("clock");
+const music=document.getElementById("music");
+
+btn.onclick=()=>{
+    if(navigator.vibrate) navigator.vibrate([200,100,200]);
+
+    clock.currentTime=0;
+    clock.volume=.9;
+    clock.play().catch(()=>{});
+
+    setTimeout(()=>{
+        music.currentTime=0;
+        music.volume=.7;
+        music.play().catch(()=>{});
+    },2000);
+
+    warning.style.display="none";
+    invite.style.display="block";
+};
+
+// MENSAJE SECRETO
+document.getElementById("reveal").onclick=()=>{
+    document.getElementById("secret").style.display="block";
+};
+
+// CUENTA REGRESIVA
+const countdown=document.getElementById("countdown");
+const target=new Date("2026-01-04T00:00:00");
+
+setInterval(()=>{
+    const diff=target-new Date();
+    if(diff>0){
+        const d=Math.floor(diff/86400000);
+        const h=Math.floor(diff/3600000)%24;
+        const m=Math.floor(diff/60000)%60;
+        countdown.textContent=`⏳ Faltan ${d} días ${h}h ${m}m`;
+    }
+},1000);
+</script>
+
+</body>
+</html>
